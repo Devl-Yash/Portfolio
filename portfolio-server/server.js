@@ -10,18 +10,17 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://yash-portfolio-knmw.onrender.com/',
+  'https://yash-portfolio-knmw.onrender.com',
   process.env.CLIENT_URL
-].filter(Boolean);
+]
+  .filter(Boolean)
+  .map((url) => url.replace(/\/+$/, ''));
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error('Not allowed by CORS'));
-    }
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type']
   })
 );
 app.use(express.json());
