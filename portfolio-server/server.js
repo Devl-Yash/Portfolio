@@ -10,6 +10,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const allowedOrigins = [
   'http://localhost:5173',
+  'https://yash-portfolio-knmw.onrender.com/',
   process.env.CLIENT_URL
 ].filter(Boolean);
 
